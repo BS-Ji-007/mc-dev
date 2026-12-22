@@ -6,7 +6,12 @@ import kotlin.io.path.exists
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
-data class Config(val showLocation: Boolean = true)
+data class Config(
+    val showLocation: Boolean = true,
+    // HUD position as a fraction (0 to 1) of the free screen space
+    val hudX: Double = 0.01,
+    val hudY: Double = 0.02,
+)
 
 object ConfigStore {
     private val file = FabricLoader.getInstance().configDir.resolve("litesky.json")

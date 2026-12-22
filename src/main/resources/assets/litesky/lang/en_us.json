@@ -1,5 +1,12 @@
 {
     "litesky.config.title": "LiteSky Settings",
+    "litesky.config.subtitle": "Lightweight HUD for Hypixel SkyBlock. Open with /litesky",
     "litesky.config.showLocation": "Island HUD",
+    "litesky.config.showLocation.desc": "Shows the SkyBlock island you are on",
+    "litesky.config.moveHud": "Move HUD...",
+    "litesky.config.moveHud.desc": "Drag the island text anywhere on your screen",
+    "litesky.edit.title": "Move LiteSky HUD",
+    "litesky.edit.hint": "Drag the text, then press Done",
+    "litesky.edit.reset": "Reset",
     "litesky.hud.location": "Island: %s"
 }
