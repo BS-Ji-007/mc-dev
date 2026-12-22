@@ -1,35 +1,29 @@
-{
-	"schemaVersion": 1,
-	"id": "litesky",
-	"version": "${version}",
-	"name": "LiteSky",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/litesky/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			{
-				"value": "dev.litesky.LiteSky",
-				"adapter": "kotlin"
-			}
-		]
-	},
-	"mixins": [
-		"litesky.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
-	}
+    "license": "CC0-1.0",
+    "icon": "assets/litesky/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            {
+                "value": "dev.litesky.LiteSky",
+                "adapter": "kotlin"
+            }
+        ],
+        "modmenu": [
+            {
+                "value": "dev.litesky.ModMenuIntegration",
+                "adapter": "kotlin"
+            }
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.3",
+        "java": ">=25",
+        "fabric-api": "*",
+        "fabric-language-kotlin": ">=1.14.4",
+        "hypixel-mod-api": ">=1.0.3"
+    },
+    "suggests": {
+        "modmenu": "*"
+    }
 }

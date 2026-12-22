@@ -1,0 +1,5 @@
+{
+    "litesky.config.title": "LiteSky Settings",
+    "litesky.config.showLocation": "Island HUD",
+    "litesky.hud.location": "Island: %s"
+}
