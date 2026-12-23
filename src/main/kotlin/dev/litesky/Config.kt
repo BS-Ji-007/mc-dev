@@ -11,6 +11,7 @@ data class Config(
     // HUD position as a fraction (0 to 1) of the free screen space
     val hudX: Double = 0.01,
     val hudY: Double = 0.02,
+    val deletorPreview: Boolean = true,
 )
 
 object ConfigStore {

@@ -13,6 +13,7 @@ object LiteSky : ClientModInitializer {
 
     override fun onInitializeClient() {
         LocationHud.register()
+        DeletorPreview.register()
         registerCommand()
     }
 

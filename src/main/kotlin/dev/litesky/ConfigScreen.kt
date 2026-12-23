@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.util.CommonColors
 
 class ConfigScreen(private val parent: Screen?) : Screen(Component.translatable("litesky.config.title")) {
-    private val top get() = height / 2 - 70
+    private val top get() = height / 2 - 95
 
     override fun init() {
         val left = width / 2 - 100
@@ -30,21 +30,28 @@ class ConfigScreen(private val parent: Screen?) : Screen(Component.translatable(
                 .build(),
         )
         addRenderableWidget(
+            CycleButton.onOffBuilder(ConfigStore.config.deletorPreview)
+                .create(left, top + 120, 200, 20, Component.translatable("litesky.config.deletorPreview")) { _, value ->
+                    ConfigStore.update(ConfigStore.config.copy(deletorPreview = value))
+                },
+        )
+        addRenderableWidget(
             Button.builder(CommonComponents.GUI_DONE) { onClose() }
-                .bounds(left, top + 120, 200, 20)
+                .bounds(left, top + 168, 200, 20)
                 .build(),
         )
     }
 
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
         // Dark panel so the text stays readable over a bright sky
-        graphics.fill(width / 2 - 150, top - 8, width / 2 + 150, top + 148, 0x90000000.toInt())
+        graphics.fill(width / 2 - 150, top - 8, width / 2 + 150, top + 196, 0x90000000.toInt())
         super.extractRenderState(graphics, mouseX, mouseY, partialTick)
 
         graphics.centeredText(font, title, width / 2, top, CommonColors.WHITE)
         description(graphics, "litesky.config.subtitle", top + 12)
         description(graphics, "litesky.config.showLocation.desc", top + 54)
         description(graphics, "litesky.config.moveHud.desc", top + 96)
+        description(graphics, "litesky.config.deletorPreview.desc", top + 144)
     }
 
     private fun description(graphics: GuiGraphicsExtractor, key: String, y: Int) {
