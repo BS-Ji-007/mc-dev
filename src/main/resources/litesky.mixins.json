@@ -1,11 +1,11 @@
 {
-	"required": true,
-	"package": "dev.litesky.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-		"ClientTooltipComponentMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	}
+    "required": true,
+    "package": "dev.litesky.mixin",
+    "compatibilityLevel": "JAVA_${java_version}",
+    "client": [
+        "ClientTooltipComponentMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
 }

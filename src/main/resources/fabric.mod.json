@@ -25,18 +25,18 @@
         ],
         "modmenu": [
             {
-                "value": "dev.litesky.ModMenuIntegration",
+                "value": "dev.litesky.config.ModMenuIntegration",
                 "adapter": "kotlin"
             }
         ]
     },
     "depends": {
-        "fabricloader": ">=0.20.1",
-        "minecraft": "~26.3",
-        "java": ">=25",
+        "fabricloader": ">=${loader_version}",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=${java_version}",
         "fabric-api": "*",
-        "fabric-language-kotlin": ">=1.14.4",
-        "hypixel-mod-api": ">=1.0.3"
+        "fabric-language-kotlin": ">=${language_kotlin_version}",
+        "hypixel-mod-api": ">=${hypixel_mod_api_version}"
     },
     "suggests": {
         "modmenu": "*"

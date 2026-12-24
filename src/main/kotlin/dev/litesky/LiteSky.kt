@@ -1,19 +1,28 @@
 package dev.litesky
 
+import dev.litesky.config.ConfigScreen
+import dev.litesky.feature.Feature
+import dev.litesky.feature.deletor.DeletorPreview
+import dev.litesky.feature.islandhud.IslandHud
+import dev.litesky.skyblock.SkyBlockLocation
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.minecraft.resources.Identifier
+import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
 object LiteSky : ClientModInitializer {
     const val MOD_ID: String = "litesky"
 
-    val LOGGER = LoggerFactory.getLogger(MOD_ID)
+    val LOGGER: Logger = LoggerFactory.getLogger(MOD_ID)
+
+    /** Every feature, in the order the settings screen lists them */
+    val features: List<Feature> = listOf(IslandHud, DeletorPreview)
 
     override fun onInitializeClient() {
-        LocationHud.register()
-        DeletorPreview.register()
+        SkyBlockLocation.register()
+        features.forEach(Feature::register)
         registerCommand()
     }
 

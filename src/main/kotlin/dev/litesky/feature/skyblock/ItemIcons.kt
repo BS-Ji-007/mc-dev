@@ -1,11 +1,10 @@
-package dev.litesky
+package dev.litesky.skyblock
 
 import com.google.common.collect.ImmutableMultimap
-import com.google.gson.JsonObject
-import com.google.gson.JsonParser
 import com.mojang.authlib.GameProfile
 import com.mojang.authlib.properties.Property
 import com.mojang.authlib.properties.PropertyMap
+import dev.litesky.LiteSky
 import net.minecraft.client.Minecraft
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
@@ -17,29 +16,17 @@ import net.minecraft.world.item.component.ResolvableProfile
 import java.util.Base64
 import java.util.UUID
 
-// Turns a SkyBlock item id into an item to draw, using data made from Hypixel's item list.
-// An entry is a vanilla item id, or an object with
-// i = item, h = head texture, c = leather color, g = glint, m = item model
+/** Turns a SkyBlock item id into an item stack to draw */
 object ItemIcons {
-    private val data: JsonObject by lazy {
-        ItemIcons::class.java.getResourceAsStream("/assets/litesky/skyblock_icons.json")
-            ?.reader()?.use { JsonParser.parseReader(it).asJsonObject } ?: JsonObject()
-    }
-
     fun stack(id: String): ItemStack {
-        val entry = data.get(id)
-        val extras = entry as? JsonObject
-        // An id without an entry is the vanilla item of the same name
-        val name = extras?.get("i")?.asString ?: entry?.asString ?: id.lowercase()
-        val item = Identifier.tryParse(name)?.let { BuiltInRegistries.ITEM.getOptional(it).orElse(null) }
+        val spec = IconData[id]
+        val item = Identifier.tryParse(spec.item)?.let { BuiltInRegistries.ITEM.getOptional(it).orElse(null) }
         val stack = ItemStack(item ?: Items.BARRIER)
-        if (extras == null) return stack
-
-        extras.get("h")?.let { stack.set(DataComponents.PROFILE, head(it.asString)) }
-        extras.get("c")?.let { stack.set(DataComponents.DYED_COLOR, DyedItemColor(it.asInt)) }
-        if (extras.has("g")) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+        spec.head?.let { stack.set(DataComponents.PROFILE, head(it)) }
+        spec.color?.let { stack.set(DataComponents.DYED_COLOR, DyedItemColor(it)) }
+        if (spec.glint) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
         // Custom models come from Hypixel's resource pack; without it the plain item stays
-        val model = extras.get("m")?.asString?.let(Identifier::tryParse)
+        val model = spec.model?.let(Identifier::tryParse)
         if (model != null && hasModel(model)) stack.set(DataComponents.ITEM_MODEL, model)
         return stack
     }
